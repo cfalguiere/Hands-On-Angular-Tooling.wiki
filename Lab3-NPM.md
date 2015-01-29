@@ -26,17 +26,17 @@ Examinez le package.json généré.
 
 Installez jasmine-node en local de telle manière que le package soit ajouté aux dépendances de développement.
 
-**Facultatif :**
+**__Facultatif :__**
 
 - vous pouvez faire des essais sans options, avec --save, --save-dev, --global et voir les impacts sur le répertoire *node_modules* et le fichier *package.json*
 - la commande npm pour désinstaller est *uninstall*
 
-**Questions :**
+**__Questions :__**
 
 - Qu'avez vous dans le répertoire *node_modules* ?
 - Où est jasmine dans le fichier *package.json* ?
 
-**Solution :**
+**__Solution :__**
 
 La commande pour obtenir l'installation demandée est :
 
@@ -71,7 +71,7 @@ Cherchez le chemin d'appel de jasmine en utilisant le contenu de node_modules. L
 
 Vérifiez que la ligne de commande fonctionne et mettez à jour la commande *test* dans le fichier *package.json*.
 
-**Solution :**
+**__Solution :__**
 
 Vous devez avoir cette ligne dans scripts :
 
@@ -91,7 +91,7 @@ Le point d'entrée par défaut du package est *index.js*.
 
 - Ecrivez le test de cette fonction en vous inspirant de l'exemple de test Jasmine et du code d'appel du module du lab Node.
 
-**Solution :**
+**__Solution :__**
 
 spec/formula-spec.js
 ```javascript
@@ -121,7 +121,7 @@ Comment pouvez vous ajouter une autre fonction dans le module ?
 
 Il faut utiliser une map de fonctions.
 
-**Solution : **
+**__Solution :__**
 
 Exemple de module :
 
