@@ -24,7 +24,7 @@ Entrez dans node et tapez quelques lignes de JavaScript.
 $ node
 ```
 
-*Exemple de code : *
+__Exemple de code : __
 
 ```javascript
 var name = 'Alice';
