@@ -24,7 +24,7 @@ Entrez dans node et tapez quelques lignes de JavaScript.
 $ node
 ```
 
-**Exemple de code : **
+** Exemple de code : **
 
 ```javascript
 var name = 'Alice';
@@ -35,7 +35,7 @@ console.log(name);
 
 Ecrivez un programme et exécutez le avec node.
 
-**Solution : **
+** Solution : **
 
 Exemple de programme : hello.js
 
@@ -56,7 +56,7 @@ Vous pouvez également utiliser le code de lecture de fichier fourni dans le cou
 
 Ecrivez un module puis un programme qui utilise le module et lancez le programme.
 
-**Solution : **
+** Solution : **
 
 Exemple de module : formula.js
 
