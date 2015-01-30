@@ -7,6 +7,7 @@ Apprendre à manipuler  NPM
 Vous allez :
 
 - Créer un package
+- Créer une commande
 - Installer Jasmine en local
 - Ecrire le module et son test
 - Lancer le test via une commande npm
@@ -20,6 +21,26 @@ Allez dans le dossier */vagrant* et créez un dossier *npmlab*. Déplacez vous d
 Utilisez npm init pour créer le package *formula*.
 
 Examinez le package.json généré.
+
+## Créer une commande
+
+Ajoutez une commande helloworld et lancez là.
+
+**Solution :**
+
+Le fichier package.json doit contenir :
+
+```javascript
+  "scripts": {
+    "helloworld" : "Hello World!"
+  },
+```
+
+La commande est lancée avec 
+
+```bash
+$ npm run helloworld
+```
 
 
 ## Installer Jasmine en local
