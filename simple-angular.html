@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+  <body ng-app="MyApp" ng-controller="MainCtrl" >
+
+    <form role="form" ng-submit="addItem()">
+      <input type="text" ng-model="newItem"">
+    </form>
+
+    <table>
+      <tbody>
+        <tr ng-repeat="item in items">
+          <td>
+            <img src="img-{{item.id}}.png"
+                 ng-click="doSomething(item)"/>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </body>
+</html>
