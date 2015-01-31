@@ -16,9 +16,14 @@ Connectez vous à la vm par *vagrant ssh*.
 
 Allez dans le dossier */vagrant* et créez un dossier *nodelab*. Déplacez vous dans le dossier *nodelab*.
 
+```bash
+$ mkdir nodelab
+$ cd $_
+```
+
 ## Node en interactif
 
-Entrez dans node et tapez quelques lignes de JavaScript.
+Lancez node et tapez quelques lignes de JavaScript.
 
 ```bash
 $ node

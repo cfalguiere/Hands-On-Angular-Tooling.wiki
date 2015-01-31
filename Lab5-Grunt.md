@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Apprendre à manipuler Bower
+Apprendre à manipuler Grunt
 
 Vous allez :
 
@@ -14,11 +14,11 @@ Vous allez :
 
 Allez dans le dossier */vagrant* et créez un dossier *gruntlab*. Déplacez vous dans le dossier *gruntab*.
 
-La commande grunt-cli est déjà installée globalement.
+Le package grunt-cli est déjà installée globalement. La commande grunt est disponible.
 
 ## Créer un projet
 
-Initialisez le projet pour pouvoir lancer grunt et afficher  "Done, without errors
+Initialisez le projet pour pouvoir lancer grunt et afficher  "Done, without errors""
 
 **Conseils :**
 
@@ -64,13 +64,13 @@ En ligne de commande, vous devez :
 
 Dans Gruntfile.js, vous devez 
 
-- ajouter la tâche jshint à la liste des tâches de default 
+- ajouter la tâche jshint dans "default" 
 - ajouter une section grunt.loadNpmTasks et demander le chargement du package jshint
 - créer une section grunt.initConfig 
 - ajouter la configuration de pkg dans initConfig. Vous aurez besoin de grunt.file.readJSON
 - ajouter la configuration de jshint dans initConfig
 
-La structure du la configuration de jshint est la suivante :
+La structure de la configuration de jshint est la suivante :
 
 ```
     jshint: {
@@ -127,7 +127,7 @@ Ajoutez une tâche hello qui affiche Hello World!
 **Conseils :**
 
 - Vous aurez besoin de grunt.log.write
-- La liste de tâches est remplacé par une fonction javascript
+- La liste de tâches est remplacée par une fonction javascript
 
 **Solution :**
 
