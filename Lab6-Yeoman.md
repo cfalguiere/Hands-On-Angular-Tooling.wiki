@@ -6,14 +6,14 @@ Apprendre à manipuler Yeoman
 
 Vous allez :
 
-- Installer le générateur Angualr
+- Installer le générateur Angular
 - Initialiser le projet Twin
 - Lancer le serveur et accéder à la page
 
  
 ## Préparation
 
-Allez dans le dossier */vagrant* et créez un dossier *twinProject*. Déplacez vous dans le dossier *twinProject*.
+Allez dans le dossier */vagrant* et créez un dossier *yeomanlab*. Déplacez vous dans le dossier *yeomanlab*.
 
 Le package est déjà installée globalement. La commande yo est disponible.
 
@@ -32,9 +32,13 @@ $ npm install --global generator-angular@0.10.0
 
 ## Créer un projet
 
-Assurez vous que vous êtes dans le dossier twinProject.
+Assurez vous que vous êtes dans le dossier yeomanlab.
 
-Créez le projet avec la commande yo.
+Créez le projet avec la commande 
+
+```bash
+$ yo angular twin
+```
 
 Les options requises
 	
@@ -46,27 +50,16 @@ Désélectionner les modules supplémentaires par Space si besoin
 
 
 
-**Solution :**
-
-Initialisez le projet
-
-```bash
-$ yo angular
-```
-```bash
-$ yo 
-```
-et choisir Run Angular generator.
-
-Suivre les indications.
-
-
 
 ## Découvrir le projet
 
 Ouvrez les fichiers de configuration package.json, bower.json, Grunfile.js et regardez ce qu'ils contiennent.
 
-Entrez dans le dossier app et regardez comment l'application est faite. Le dossier scripts contiendra le code Javascript Angular. L'application contient une vue Main et son contrôleur.
+Entrez dans le dossier app et regardez comment l'application est faite. 
+
+L'application contient une page HTML index.html, deux vues Main et About et leurs contrôleurs.
+
+Le dossier scripts contient le code Javascript Angular. app.js décrit l'application twinApp et ses routes vers les 2 vues. Les deux .js sous controllers sont associés aux deux vues.
 
 
 ## Lancer les tests
@@ -128,7 +121,7 @@ Si la page est disponible en local, mais pas sur l'hôte, vérifier que vous ave
 Si tous les ports sont bindés par le serveur http, vérifiez que les ports 9000 (server) et 35729 (live reload) sont forwardés
 
 - soit dans le log de vagrant up
-- soit dans virtual box : Bouton Settings / network / NAT, puis bouton Formwarded ports. 
+- soit dans l'IHM de virtual box : Bouton Settings / network / NAT, puis bouton Formwarded ports. 
 
 
 ## Le live reload
