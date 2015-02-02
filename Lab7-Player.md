@@ -22,7 +22,7 @@ Allez dans le dossier */vagrant/yeomanlab*.
 
 ## Créer la route player
 
-Utilisez yeoman et le générateur angular:route pour créer la vue, le contrôleur et la route. La vue Player doit s'afficher lorsque l'on utiliser l'url http://localhost:9000/player.
+Utilisez yeoman et le générateur angular:route pour créer la vue, le contrôleur et la route. La vue Player doit s'afficher lorsque l'on utilise l'url http://localhost:9000/player.
 
 **Solution :**
 
@@ -189,20 +189,17 @@ describe('Controller: PlayerCtrl', function () {
 
 ## Terminer le contrôleur et le test
 
-La fonction d'ajout du joueur peut se coder de la manière suiante :
-
-```javascript
-    $scope.addPlayer = function () {
-      $scope.players.push($scope.newPlayer);
-      $scope.newPlayer = '';
-    };  
-```
+La fonction d'ajout du joueur peut se coder en utilisant push pour ajouter un élément au tableau.
 
 Ecrivez le test correspondant à l'action de créer un nouveau joueur. 
 
 Vous pouvez simuler l'appel de la fonction en l'appelant par scope.addPlayer().
 
+Vérifiez que l'application fonctionne.
+
 **Solution :**
+
+Le test 
 
 ```javascript
   describe('Add player', function () {
@@ -218,10 +215,19 @@ Vous pouvez simuler l'appel de la fonction en l'appelant par scope.addPlayer().
   });
 ```
 
+Le contrôleur 
+
+```javascript
+    $scope.addPlayer = function () {
+      $scope.players.push($scope.newPlayer);
+      $scope.newPlayer = '';
+    };  
+```
+
 
 ## Suite 
 
-Si vous avez terminé, commencez le Lab9.
+Si vous avez terminé, commencez le Lab9-Game.
 
 
 
