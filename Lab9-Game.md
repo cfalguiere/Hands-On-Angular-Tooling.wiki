@@ -1,4 +1,4 @@
-#Lab 7 - Coder la vue Game
+#Lab 9 - Coder la vue Game
 
 ## Objectif
 
