@@ -9,7 +9,7 @@ Vous allez :
 - Utiliser yeoman pour créer le squelette
 - Utiliser Karma en autotest
 - Coder une factory et un service
-- Coder des mocks
+- Utiliser des mocks pour les tests
  
 ## Préparation
 
@@ -21,218 +21,191 @@ Allez dans le dossier */vagrant/yeomanlab*.
 - http://jasmine.github.io/2.1/introduction.html
 
 
+
+## Le jeu
+
+Le jeu présente des cartes par paires sur une grille. Le joueur doit supprimer les cartes en sélectionnant deux cartes identiques jusqu'à ce que toutes les cartes aient disparues.
+
+- Au début du jeu, les paires cartes sont affichées sur un plateau 4x3. Les cartes sont mélangées;
+- Lorsqu'une carte est sélectionnée, elle est surlignée.
+- Si la même carte est recliquée, elle est désélectionnée
+- Si une autre carte avec la même image et la même couleur est sélectionnée, les deux cartes sont retirées
+- Le jeu est gagné quand il n'y a plus de cartes sur le plateau
+
+[[images/Game.png]]
+
+
+
 ## Créer la route game
 
-Utilisez yeoman et le générateur angular:route pour créer la vue, le contrôleur et la route. La vue Game doit s'afficher lorsque l'on utilise l'url http://localhost:9000/game. Ajoutez une ligne dans le menu
+Utilisez yeoman et le générateur angular:route game pour créer la vue, le contrôleur et la route. 
 
-**Solution :**
+Le but de ce lab est de travailler sur l'implémentation des services, des tests et des mocks.
 
-```
-$ yo angular:route game
-```
+Le code de la vue (game.html) et la feuille de style (game.css) vous sont fournis dans les samples Lab9. Un contrôleur de base (game.js) vous est aussi fourni pour faire fonctionner le jeu a minima. 
 
+Copiez les éléments se trouvant dans /vagrant/samples/lab9-init dans l'application pour compléter le code généré par Yeoman.
 
-## Accéder à la vue
+La vue Game doit s'afficher lorsque l'on utilise l'url http://localhost:9000/#/game. Ajoutez une ligne dans le menu pour accéder à la vue depuis la page d'accueil.
 
+Ce contrôleur n'implémente pas correctement les règles du jeu (tout click supprime la carte) et initialise le plateau. Nous allons déplacer ces éléments dans une factory et un service.
 
-Démarrez le serveur avec Grunt et vérifiez le code généré.
+## Le modèle
 
-Modifiez manuellement le menu dans index.html pour remplacer le menu Contact par un menu Players qui amène l'utilisateur sur la vue que vous venez de créer.
+Pour faciliter la mise au point nous allos isoler les responsabilités de la manière suivante :
 
-Vous devez voir "This is the player view."
+Les cartes portent l'information sur la forme et la couleur à afficher. Les formes sont des glyphicons bootstrap http://getbootstrap.com/components/. Bootstrap gère les classes associées aux formes. Un style card-* est défini dans game.js pour chaque couleur de carte. Pour des raisons pratiques chaque carte à un id unique.
 
-**Solution :**
+Le plateau comporte des cellules qui accueillent chacune une carte. La cellule a un id et un état. Les états sont placed, selected, et removed. Il y un style CSS pour chaque état. Dans ce prototype, le plateau a une taille fixe 4x3.
 
-La route est 
+La vue crée le layout du plateau et positionne les cellules dans une table. Elle génère la liste des classes CSS de chaque CSS. Ce code vous est fourni.
 
-```javascript
-      .when('/player', {
-        templateUrl: 'views/player.html',
-        controller: 'PlayerCtrl'
-      })
-```
+Le contrôleur devrait seulement fournir à la vue 
+	- le plateau, 
+	- la cellule précédemment sélectionnée (selectedCell)
+	- l'état du jeu (completed)
+	- la réponse à l'action du joueur de cliquer sur la carte
 
-Vous devez avoir ce menu dans index.html
+La logique de l'application est dans des services et une factory
 
-```html
-          <li><a ng-href="#/player">Players</a></li>
-```
+- CardFactory renvoie une liste de cartes
+- BoardService gère le plateau : deal pour le générer, une fonction qui le trie par id de carte , getAt qui permet de retrouver une cellule a une position donnée
+- GameService implémente les règles du jeu avec des opérations playCell, ainsi des des opérations pour accéder au résultat getSelectedCell, isCompleted. Il implémente aussi un reset.
 
-L'url d'accès à la vue est http://localhost:9000/#/player
+Comme le plateau est normalement mélangé, nous allons utiliser des mocks pour générer un plateau non mélangé et plus facile à gérer dans les tests de GameService et GameCtrl.
 
-
-## Lancer Karma via grunt
-
-Lancez grunt test
-
-Modifiez le contrôleur player.js (par exemple enlevez un des items de la liste) et vérifiez le comportement de Karma.
-
-La configuration de karma dans le Gruntfile force le mode singleRun qui désactive l'autotest. C'est assez logique si on considère les tests dans l'optique du build.
-
-
-## (Facultatif) Lancer Karma en autotest
-
-On ne va pas modifier la configuration grunt car les tests du build en intégration continue ne se finiraient pas.
-
-A la place on va utiliser npm test.
-
-Trouvez l'executable karma en local (dans le node_modules) et lancez karma avec l'option start et le fichier de configuration karma.conf.js. Arrêtez karma.
-
-Modifiez la commande test de npm pour qu'elle lance cette 
-commande.
-
-Relancez Karma par npm test et modifiez le contrôleur player.js (par exemple enlevez un des items de la liste) et vérifiez le comportement de Karma).
-
-
-**Conseils :*
-
-- La configuration des commandes npm se trouve dans package.json.
-- le fichier de configuration Karma se trouve sous test/
-
-**Solution :*
-
-La commande est 
-
-```bash
-$ node_modules/karma/bin/karma start test/karma.conf.js
-```
-
-Le fcihier package.json doit contenir ce qui suit :
-
-```javascript
-  "scripts": {
-    "test": "node_modules/karma/bin/karma start test/karma.conf.js"  
-  }
-```
-
-## (Facultatif) IHM de Karma
-
-Si vôtre karma tourne en autotest, accédez à l'interface graphique de karma sur http://localhost:8080/
-
-
-## Coder la vue et le contrôleur
-
-Remplacez le code la vue player.html par ce qui suit
-
-```html
-<div class="container">
-  <h2>Players</h2>
-
-    <!-- Player input -->
-    <form role="form" ng-submit="addPlayer()">
-        <div class="row">
-            <p class="input-group">
-                <input type="text" ng-model="newPlayer" placeholder="What is your name?" class="form-control">
-                <span class="input-group-btn">
-                    <input type="submit" class="btn btn-primary"  value="Add" >
-                </span>
-            </p>
-        </div>
-    </form>
-
-    <!-- Players list -->
-    <div class="row">
-        <ul ng-repeat="player in players">
-            <li>{{ player }}</li>
-        </ul>
-    </div>
-
-</div>
-```
-
-Cette vue permet d'entrer le nom d'un joueur à ajouter et liste les joeurs déjà connus. 
-
-Identifiez les éléments du modèle que vous devez ajouter dans le contrôleur et créez les. Laissez la fonction d'ajout du joueur vide pour le moment.
-
-Corrigez le test pour qu'il vérifie la liste des joueurs et non awesomeThings. Créer un niveau de describe supplémentaire pour les specs liées à l'initialisation.
-
-Si vous allez sur la page HTML vous devez voir une liste de noms et une zone de saisie.
-
-**Solution :**
-
-Le contrôleur
-
-```javascript 
-'use strict';
-
-angular.module('twinApp')
-  .controller('PlayerCtrl', function ($scope) {
-    
-    $scope.newPlayer = '';
-    $scope.players = [
-      'Alice',
-      'Bob'
-    ];
-    
-    $scope.addPlayer = function () {
-    };  
+[[images/mode.png]]
   
-});
-```
+## Créer la factory Card
 
-Le test 
+Cette factory génère la liste des cartes. Chaque carte existe une seule fois. Les cartes sont définies par un id, une forme (un des noms de glyphicon), une couleur (une des couleurs de game.css)
 
+Utilisez yeoman et le générateur angular:factory CardFactory pour créer la factory Card.
+
+Implémentez le service pour qu'il réponde à ces spécifications. 
+
+La factory retourne une liste d'objets Card.
+
+Pour le test vérifiez 
+- que vous avez bien une liste de cartes, 
+- qu'une des cartes a un id, une couleur et une forme
+- que la première carte générée a l'id 1
+
+**Conseils :**
+
+Pour faciliter la création des cartes vous pouvez créer un objet en utilisant new Card(id, shape, color). Pour cela il faut définir la fonction ci-dessous dans la factory :
 
 ```javascript
-describe('Controller: PlayerCtrl', function () {
-...
-  describe('Initialize', function () {
-
-    it('should attach a list of players to the scope', function () {
-      expect(scope.players.length).toBe(2);
-    });
-    
-  });
-});
+    function Card(anId, aShape, aColor) {
+       this.id = anId;
+       this.shape = aShape;
+       this.color = aColor;
+    }
 ```
 
+Vous pouvez utiliser les listes de couleurs et de formes suivantes :
 
+```javascript
+    var colors = [ 'cyan', 'green', 'blue', 'orange', 'purple', 'pink', ]; 
+    var shapes = [ 'heart', 'star', 'music', 'cloud', 'flag', 'headphones' ];
+```
 
-## Terminer le contrôleur et le test
-
-La fonction d'ajout du joueur peut se coder en utilisant push pour ajouter un élément au tableau.
-
-Ecrivez le test correspondant à l'action de créer un nouveau joueur. 
-
-Vous pouvez simuler l'appel de la fonction en l'appelant par scope.addPlayer().
-
-Vérifiez que l'application fonctionne.
+Vous pouvez ajouter une carte à la liste cards en utilisant la fonction push de la liste 
+ 
+```javascript
+	cards.push( new Card(i, shape, colors );
+```  
+    
 
 **Solution :**
 
-Le test 
+Vous trouverez l'ensemble du code sous yeomanlab-lab9
+
+
+
+## Créer le service Board
+
+Ce service crée le plateau en combinant les cartes de CardFactory et fournis diviers services concernant le plateau.
+
+Utilisez yeoman et le générateur angular:service BoardService pour créer le service Board.
+
+Le service permet les opérations suivantes :
+
+- deal : mélange les cartes et les orgaise en plateau. La taille est fixée à 4x3
+- sortedCellsByCardId : retourne la liste des cellules triées par id de carte
+- getCellAt : retourne la cellule à la ligne, colonne indiquée
+
+Vous devez implémenter les tests du service et le mock de CardFactory.
+
+**Conseils :**
+
+C'est assez long de tout implémenter. Vous pouvez trouver le code du service et une classe de tests partiellement implémentée dans /vagrant/samples/lab9-init/. Il manque le mock
+
+
+**Solution :**
+
+Vous trouverez l'ensemble du code sous yeomanlab-lab9
+
+
+
+## Créer le service Game
+
+Ce service gère les règles du jeu.
+
+Utilisez yeoman et le générateur angular:service GameService pour créer le service Game.
+
+Le service permet les opérations suivantes :
+
+- reset : initialise le jeu
+- getBoard : retourne le plateau
+- playCell : modifie l'état en fonction de la cellule jouée et de la cellule précédemment sélectionnée
+- getSelectedCell : retourne la cellule sélectionnée
+- isCompleted : retourne l'état completed
+
+**Conseils :**
+
+C'est assez long de tout implémenter. Vous pouvez trouver le code du service et une classe de tests partiellement implémentée dans /vagrant/samples/lab9-init/. Il manque le mock et une partie des beforeEach.
+
+**Solution :**
+
+Vous trouverez l'ensemble du code sous yeomanlab-lab9
+
+
+## Intégrer le controleur avec GameService
+
+Nous allons modifier le contrôleur en utilisant un mock du service. 
+
+Vous pouvez reprendre l'initialisation du board dans le contrôleur pour en faire le mock de BoardService. 
+
+Pour le mock de GameService, faites une traitement très simple qui accepte n'importe quelle combinaison de carte et détermine que le jeu est terminé quand il y a eu autat de clicks que de cartes.
+
+Rajoutez les 2 specs suivantes 
 
 ```javascript
-  describe('Add player', function () {
+  describe('When user clicks a card', function () {
+    
+    it('has a selectedCell', function () {
 
-    it('should add the player to the list', function () {
-      expect(scope.players.length).toBe(2);
-      scope.newPlayer = 'Chris';
-      scope.addPlayer();
-      expect(scope.players.length).toBe(3);
-      expect(scope.players[2]).toBe('Chris');
     });
 
   });
+
+  describe('When user removed all cards', function () {
+
+    it('game is completed', function () {
+    
+    });
+  });
 ```
 
-Le contrôleur 
-
-```javascript
-    $scope.addPlayer = function () {
-      $scope.players.push($scope.newPlayer);
-      $scope.newPlayer = '';
-    };  
-```
+Le contrôleur fait appel à GameService pour l'initialisation et la gesion des règles du jeu.
 
 
-## Suite 
+## (facultatif) Créer le filtre render
 
-Si vous avez terminé, commencez le Lab10-Game.
+Utilisez angular:filter render pour créer un filtre qui remplace la liste de classes dans la vue. Implémentez le test et modifiez la vue.
 
+## Tester le jeu
 
-
-
-
-
+Une fois que les tests passent, testez que le jeu fonctionne dans le navigateur.
 

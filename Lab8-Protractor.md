@@ -25,7 +25,7 @@ Allez dans le dossier */vagrant/yeomanlab*.
 Le squelette de test et la configuration sont disponibles dans /vagrant/samples/. Copiez les sous test/e2e et étudiez le fichier de test.
 
 
-## Lancer le test
+## Lancez le test
 
 Lancez le test en démarrant le container docker
 
