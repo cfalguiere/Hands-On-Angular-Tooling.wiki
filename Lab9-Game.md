@@ -42,11 +42,13 @@ Utilisez yeoman et le générateur angular:route game pour créer la vue, le con
 
 Le but de ce lab est de travailler sur l'implémentation des services, des tests et des mocks.
 
-Le code de la vue (game.html) et la feuille de style (game.css) vous sont fournis dans les samples Lab9. Un contrôleur de base (game.js) vous est aussi fourni pour faire fonctionner le jeu a minima. 
+Le code de la vue (game.html) et la feuille de style (game.css) vous sont fournis dans les samples Lab9. Un contrôleur de base (game.js) vous est aussi fourni pour faire fonctionner le jeu a minima. Son test est aussi fourni.
 
-Copiez les éléments se trouvant dans /vagrant/samples/lab9-init dans l'application pour compléter le code généré par Yeoman.
+Copiez ces 4 éléments de /vagrant/samples/lab9-init dans l'application pour compléter le code généré par Yeoman.
 
-La vue Game doit s'afficher lorsque l'on utilise l'url http://localhost:9000/#/game. Ajoutez une ligne dans le menu pour accéder à la vue depuis la page d'accueil.
+La vue Game doit s'afficher lorsque l'on utilise l'url http://localhost:9000/#/game. 
+
+Le scafolding n'a pas modifié le menu. Ajoutez une ligne dans le menu pour accéder à la vue depuis la page d'accueil.
 
 Ce contrôleur n'implémente pas correctement les règles du jeu (tout click supprime la carte) et initialise le plateau. Nous allons déplacer ces éléments dans une factory et un service.
 
@@ -54,27 +56,29 @@ Ce contrôleur n'implémente pas correctement les règles du jeu (tout click sup
 
 Pour faciliter la mise au point nous allos isoler les responsabilités de la manière suivante :
 
-Les cartes portent l'information sur la forme et la couleur à afficher. Les formes sont des glyphicons bootstrap http://getbootstrap.com/components/. Bootstrap gère les classes associées aux formes. Un style card-* est défini dans game.js pour chaque couleur de carte. Pour des raisons pratiques chaque carte à un id unique.
+Les **cartes** portent l'information sur la forme et la couleur à afficher. Les formes sont des glyphicons bootstrap http://getbootstrap.com/components/. Bootstrap gère les classes associées aux formes. Un style card-* est défini dans game.js pour chaque couleur de carte. Pour des raisons pratiques chaque carte à un id unique.
 
-Le plateau comporte des cellules qui accueillent chacune une carte. La cellule a un id et un état. Les états sont placed, selected, et removed. Il y un style CSS pour chaque état. Dans ce prototype, le plateau a une taille fixe 4x3.
+Le **plateau** comporte des cellules qui accueillent chacune une carte. La cellule a un id, un état et un objet Card. Les états sont placed, selected, et removed. Il y un style CSS pour chaque état. Dans ce prototype, le plateau à une taille fixe 4x3.
 
-La vue crée le layout du plateau et positionne les cellules dans une table. Elle génère la liste des classes CSS de chaque CSS. Ce code vous est fourni.
+La **vue** crée le layout du plateau et positionne les cellules dans une table. Elle génère la liste des classes CSS de chaque cellule. Ce code vous est fourni.
 
-Le contrôleur devrait seulement fournir à la vue 
+Le **contrôleur** devrait seulement fournir à la vue 
 	- le plateau, 
 	- la cellule précédemment sélectionnée (selectedCell)
 	- l'état du jeu (completed)
 	- la réponse à l'action du joueur de cliquer sur la carte
 
-La logique de l'application est dans des services et une factory
+Dans la version initialement fourni, il implémente ce qu'il faut pour la mise au point de la vue mais de manière incorrecte.
 
-- CardFactory renvoie une liste de cartes
-- BoardService gère le plateau : deal pour le générer, une fonction qui le trie par id de carte , getAt qui permet de retrouver une cellule a une position donnée
-- GameService implémente les règles du jeu avec des opérations playCell, ainsi des des opérations pour accéder au résultat getSelectedCell, isCompleted. Il implémente aussi un reset.
+La logique de l'application sera dans des services et une factory
 
-Comme le plateau est normalement mélangé, nous allons utiliser des mocks pour générer un plateau non mélangé et plus facile à gérer dans les tests de GameService et GameCtrl.
+- **CardFactory** renvoie une liste de cartes
+- **BoardService** gère le plateau 
+- **GameService** implémente l'initialisation du jeu et les règles du jeu 
 
-[[images/mode.png]]
+Comme le plateau est mélangé, nous allons utiliser des mocks pour générer un plateau non mélangé et plus facile à gérer dans les tests de GameService et GameCtrl.
+
+[[images/model.png]]
   
 ## Créer la factory Card
 
@@ -113,7 +117,7 @@ Vous pouvez utiliser les listes de couleurs et de formes suivantes :
 Vous pouvez ajouter une carte à la liste cards en utilisant la fonction push de la liste 
  
 ```javascript
-	cards.push( new Card(i, shape, colors );
+	cards.push( new Card(i, shape, color );
 ```  
     
 
@@ -125,9 +129,9 @@ Vous trouverez l'ensemble du code sous yeomanlab-lab9
 
 ## Créer le service Board
 
-Ce service crée le plateau en combinant les cartes de CardFactory et fournis diviers services concernant le plateau.
+Ce service crée le plateau en combinant les cartes de CardFactory et fournit divers services concernant le plateau.
 
-Utilisez yeoman et le générateur angular:service BoardService pour créer le service Board.
+Utilisez yeoman et le générateur angular:service BoardService pour créer le service.
 
 Le service permet les opérations suivantes :
 
@@ -173,11 +177,11 @@ Vous trouverez l'ensemble du code sous yeomanlab-lab9
 
 ## Intégrer le controleur avec GameService
 
-Nous allons modifier le contrôleur en utilisant un mock du service. 
+Nous allons modifier le contrôleur en utilisant le test et un mock du service. 
 
 Vous pouvez reprendre l'initialisation du board dans le contrôleur pour en faire le mock de BoardService. 
 
-Pour le mock de GameService, faites une traitement très simple qui accepte n'importe quelle combinaison de carte et détermine que le jeu est terminé quand il y a eu autat de clicks que de cartes.
+Pour le mock de GameService, faites une traitement très simple qui accepte n'importe quelle combinaison de carte et détermine que le jeu est terminé quand il y a eu autant de clicks que de cellules.
 
 Rajoutez les 2 specs suivantes 
 
@@ -198,12 +202,12 @@ Rajoutez les 2 specs suivantes
   });
 ```
 
-Le contrôleur fait appel à GameService pour l'initialisation et la gesion des règles du jeu.
+Modifier le contrôleur pour qu'il fasse appel à GameService pour l'initialisation et la gesion des règles du jeu.
 
 
 ## (facultatif) Créer le filtre render
 
-Utilisez angular:filter render pour créer un filtre qui remplace la liste de classes dans la vue. Implémentez le test et modifiez la vue.
+Utilisez angular:filter render pour créer un filtre qui remplace la liste de classes dans la vue. Implémentez le test et modifiez la vue pour utiliser le filtre.
 
 ## Tester le jeu
 
