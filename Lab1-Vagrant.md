@@ -20,10 +20,10 @@ Clonez le Hands on.
 $ git clone git@github.com:cfalguiere/Hands-On-Angular-Tooling.git
 ```
 
-Si vous êtes en session et qu'on vous a fournir un .box sur clé
+Si vous êtes en session et qu'on vous a fourni un .box sur clé
 
 - Copiez le .box fourni sur clé dans le répertoire du hands-on. 
-- Editez le Vagrantfile pour activer la ligne config.vm.box contenant le .box.
+- Editez le Vagrantfile pour activer la ligne config.vm.box contenant le .box et commenter l'autre.
 
 Si vous n'avez pas le .box, passez directement à ce qui suit. C'est simplement beaucoup plus long car les ressources doivent être téléchargées pour toutes les installations. La VM en .box est déjà installée et inclus un cache des fichiers qu'on va utiliser.
 
