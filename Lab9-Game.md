@@ -123,7 +123,7 @@ Vous pouvez ajouter une carte à la liste cards en utilisant la fonction push de
 
 **Solution :**
 
-Vous trouverez l'ensemble du code sous yeomanlab-lab9
+Vous trouverez l'ensemble du code sous /vagrant/solutions/yeomanlab-lab9
 
 
 
@@ -148,7 +148,8 @@ C'est assez long de tout implémenter. Vous pouvez trouver le code du service et
 
 **Solution :**
 
-Vous trouverez l'ensemble du code sous yeomanlab-lab9
+Vous trouverez l'ensemble du code sous /vagrant/solutions/yeomanlab-lab9
+
 
 
 
@@ -172,7 +173,8 @@ C'est assez long de tout implémenter. Vous pouvez trouver le code du service et
 
 **Solution :**
 
-Vous trouverez l'ensemble du code sous yeomanlab-lab9
+Vous trouverez l'ensemble du code sous /vagrant/solutions/yeomanlab-lab9
+
 
 
 ## Intégrer le controleur avec GameService
@@ -208,6 +210,11 @@ Modifier le contrôleur pour qu'il fasse appel à GameService pour l'initialisat
 ## (facultatif) Créer le filtre render
 
 Utilisez angular:filter render pour créer un filtre qui remplace la liste de classes dans la vue. Implémentez le test et modifiez la vue pour utiliser le filtre.
+
+**Solution :**
+
+Vous trouverez l'ensemble du code sous /vagrant/solutions/yeomanlab-lab9
+
 
 ## Tester le jeu
 
