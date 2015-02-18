@@ -32,7 +32,7 @@ Le fichier package.json doit contenir :
 
 ```javascript
   "scripts": {
-    "helloworld" : "Hello World!"
+    "helloworld" : "echo Hello World!"
   },
 ```
 
