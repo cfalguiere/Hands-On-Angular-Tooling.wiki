@@ -121,7 +121,7 @@ Si la page est disponible en local, mais pas sur l'hôte, vérifier que vous ave
 Si tous les ports sont bindés par le serveur http, vérifiez que les ports 9000 (server) et 35729 (live reload) sont forwardés
 
 - soit dans le log de vagrant up
-- soit dans l'IHM de virtual box : Bouton Settings / network / NAT, puis bouton Formwarded ports. 
+- soit dans l'IHM de virtual box : Bouton Settings / network / NAT, puis bouton Forwarded ports. 
 
 
 ## Le live reload
