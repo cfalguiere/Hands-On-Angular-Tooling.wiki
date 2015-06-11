@@ -54,7 +54,7 @@ Vous pouvez lister les images avec *docker images*. Si vous voulez recommencer, 
 Une fois que l'image est crée vous pouvez la démarrer en utilisant :
 
 ```bash
-$ sudo docker run --name nginx -p 80:80 -d nginx_images
+$ sudo docker run --name nginx -p 80:80 -d nginx_image
 ```
 
 -p indique à docker que le port 80 doit être publié. Comme le port 80 n'est pas forcément disponible sur votre machine, il est forwardé au niveau de vagrant sur le port 1080.
