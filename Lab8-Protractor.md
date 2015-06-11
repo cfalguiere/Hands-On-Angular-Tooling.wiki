@@ -30,7 +30,7 @@ Le squelette de test et la configuration sont disponibles dans /vagrant/samples/
 Lancez le test en démarrant le container docker
 
 ```bash
-$ sudo docker run —name protractor  —volume $PWD:/opt/protractor/project  —env TEST_FILE=test/e2e/protractor.conf.js  cfalguiere/protractor-test
+$ sudo docker run -—name protractor  -—volume $PWD:/opt/protractor/project  -—env TEST_FILE=test/e2e/protractor.conf.js  cfalguiere/protractor-test
 ```
 
 ua deuxième essai le container existe déjà. Vous devez le supprimer avant de la récréer.
