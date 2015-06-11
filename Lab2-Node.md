@@ -17,6 +17,7 @@ Connectez vous à la vm par *vagrant ssh*.
 Allez dans le dossier */vagrant* et créez un dossier *nodelab*. Déplacez vous dans le dossier *nodelab*.
 
 ```bash
+$ cd /vagrant
 $ mkdir nodelab
 $ cd $_
 ```
