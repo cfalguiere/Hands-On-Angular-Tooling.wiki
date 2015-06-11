@@ -64,7 +64,6 @@ Vous devez maintenant voir votre container en utilisant docker ps pour lister le
 
 Si vous ouvrez le navigateur sur http://localhost:1080/index.html vous devez voir la page d'accueil de nginx.
 
-Si vous voulez relancer le container, il faut
 
 
 ## Changer le contenu
