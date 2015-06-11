@@ -98,3 +98,4 @@ Redémarrez nginx en changeant le volume pour qu'il pointe sur le répertoire di
 $ sudo docker run --name nginx -p 80:80 --volume /vagrant/yeomanlab/dist:/usr/share/nginx/html/ -d nginx_image
 ```
 
+Vérifier que l'application s'affiche via http://localhost:1080/
